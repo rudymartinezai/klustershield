@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime
 from dataclasses import dataclass, field
+from typing import Callable
 
 from kubernetes import client, config
 from kubernetes.client.exceptions import ApiException
@@ -59,10 +60,13 @@ class NamespaceProvisioner:
         self.rbac_v1 = client.RbacAuthorizationV1Api()
 
     def _load_kube_config(self) -> None:
+        # The Kubernetes client exposes these loaders without type annotations.
+        in_cluster: Callable[[], None] = config.load_incluster_config
+        from_file: Callable[[], None] = config.load_kube_config
         try:
-            config.load_incluster_config()
+            in_cluster()
         except config.ConfigException:
-            config.load_kube_config()
+            from_file()
 
     def provision(self, namespace: str, team: str = "default") -> ProvisionResult:
         result = ProvisionResult(
