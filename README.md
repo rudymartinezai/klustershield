@@ -19,8 +19,7 @@ git clone https://github.com/rudymartinezai/klustershield.git
 cd klustershield
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install --no-deps .
+python -m pip install .
 python -m klustershield.cli scan --help
 kubectl config current-context
 python -m klustershield.cli scan --namespace default --output reports/default.html

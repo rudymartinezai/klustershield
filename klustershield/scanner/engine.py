@@ -176,10 +176,13 @@ class ComplianceScanner:
         return containers
 
     def _load_kube_config(self) -> None:
+        # The Kubernetes client exposes these loaders without type annotations.
+        in_cluster: Callable[[], None] = config.load_incluster_config
+        from_file: Callable[[], None] = config.load_kube_config
         try:
-            config.load_incluster_config()
+            in_cluster()
         except config.ConfigException:
-            config.load_kube_config()
+            from_file()
 
     def scan(self, namespace: str | None = None) -> ScanResult:
         result = ScanResult(namespace=namespace, profile=self.profile)

@@ -4,6 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "klustershield"
+dynamic = ["dependencies"]
 version = "0.1.0"
 description = "Run 12 Kubernetes security checks with Python. Inspect namespace policies, container settings and RBAC, then export HTML or JSON reports."
 readme = "README.md"
@@ -53,3 +54,6 @@ strict = true
 
 [tool.setuptools.packages.find]
 include = ["klustershield", "klustershield.*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
