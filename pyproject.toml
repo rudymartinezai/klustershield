@@ -1,14 +1,14 @@
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "klustershield"
 version = "0.1.0"
-description = "Security-hardened Kubernetes compliance automation aligned to NIST SP 800-218"
+description = "Run 12 Kubernetes security checks with Python. Inspect namespace policies, container settings and RBAC, then export HTML or JSON reports."
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [{ name = "Rudy Martinez", email = "rudy.mtz@proton.me" }]
+authors = [{ name = "KlusterShield contributors" }]
 requires-python = ">=3.11"
 keywords = ["kubernetes", "nist", "compliance", "security", "devsecops", "ssdf"]
 classifiers = [
@@ -50,3 +50,6 @@ select = ["E", "F", "I", "N", "W"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
+
+[tool.setuptools.packages.find]
+include = ["klustershield", "klustershield.*"]

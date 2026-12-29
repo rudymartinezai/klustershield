@@ -84,12 +84,7 @@ If you're adding or modifying a compliance check:
 
 **Do not open a public issue for security vulnerabilities.**
 
-Email `rudy@rudymartinez.ai` with:
-- Description of the vulnerability
-- Steps to reproduce
-- Potential impact
-
-We'll respond within 48 hours and coordinate a fix before public disclosure.
+Use [Report a vulnerability](https://github.com/rudymartinezai/klustershield/security/advisories/new) to send a private report. If the option is missing, request a private contact channel without posting technical details. Include the affected version, impact and reproduction steps only in the private report.
 
 ---
 
